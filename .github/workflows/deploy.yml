@@ -1,0 +1,36 @@
+name: deploy
+
+# Asks the private deploy repository to build this commit and publish it.
+# The server's runner is not attached here on purpose: this repository is
+# public, and a pull request could otherwise run code on the server.
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - "**.md"
+      - "LICENSE"
+      - "docker/**"
+      - "config/nginx/**"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  request:
+    if: github.repository == 'Panahifarah/kawaii'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Request deploy
+        env:
+          GH_TOKEN: ${{ secrets.SITE_DISPATCH_TOKEN }}
+          DEPLOY_REPO: ${{ github.repository_owner }}/pensieve-site
+        run: |
+          set -eu
+          if [ -z "$GH_TOKEN" ]; then
+            echo "::error::secret SITE_DISPATCH_TOKEN is not set (fine-grained token with Actions: write on $DEPLOY_REPO)"
+            exit 1
+          fi
+          gh workflow run deploy-kawaii.yml --repo "$DEPLOY_REPO" --ref main -f ref="$GITHUB_SHA"
+          echo "deploy of $GITHUB_SHA requested"
