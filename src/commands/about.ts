@@ -37,10 +37,10 @@ const createAbout = (): string[] => {
       display: command.social.email,
     },
     {
-      label: "Git",
-      icon: `<i class='fa-brands fa-git-alt'></i>`,
-      url: `https://src.panahifar.ir/${command.social.git}`,
-      display: `nagini/${command.social.git}`,
+      label: "GitHub",
+      icon: `<i class='fa-brands fa-github'></i>`,
+      url: `https://github.com/${command.social.git}`,
+      display: `github/${command.social.git}`,
     },
     {
       label: "Linkedin",
@@ -57,7 +57,7 @@ const createAbout = (): string[] => {
     {
       label: "PGP Key",
       icon: `<i class='fa-solid fa-key'></i>`,
-      url: `https://src.panahifar.ir/pgp/C86437BFC43196C6.asc`,
+      url: `https://github.com/${command.social.git}.gpg`,
       display: `key/0xC86437BFC43196C6`,
     },
   ];

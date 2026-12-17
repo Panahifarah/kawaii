@@ -37,7 +37,7 @@ const COMMANDS = [
   "key",
   "linkedin",
   "youtube",
-  "nagini",
+  "github",
   "email",
 ];
 const HISTORY: string[] = [];
@@ -227,7 +227,7 @@ function commandHandler(input: string) {
       writeLines([`Downloading to key/${config.social["pgp-key"]}...`, "<br>"]);
       setTimeout(() => {
         window.open(
-          `https://src.panahifar.ir/pgp/C86437BFC43196C6.asc`,
+          `https://github.com/${config.social.git}.gpg`,
           "_blank"
         );
       }, 500);
@@ -255,11 +255,12 @@ function commandHandler(input: string) {
       }, 500);
       break;
 
-    case "nagini":
-      writeLines([`Redirecting to negini/${config.social.git}...`, "<br>"]);
+    case "github":
+    case "nagini": // old name of this command
+      writeLines([`Redirecting to github/${config.social.git}...`, "<br>"]);
       setTimeout(() => {
         window.open(
-          `https://src.panahifar.ir/${config.social.git}`,
+          `https://github.com/${config.social.git}`,
           "_blank"
         );
       }, 500);
